@@ -221,7 +221,7 @@ function TournamentDetails({id,onLogoChange}:{id:string;onLogoChange:(logo:Heade
 export default function OrganizerDashboard({selectedId,onLogoChange}:{selectedId:string;onLogoChange:(logo:HeaderLogo)=>void}){
  const [events,setEvents]=useState<EventSummary[]|null>(null);
  const [name,setName]=useState('');
- const [tables,setTables]=useState('50');
+ const [tables,setTables]=useState('150');
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
  useEffect(()=>{
