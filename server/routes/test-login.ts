@@ -17,6 +17,6 @@ export async function POST(req:Request){try{
  const a=await hash(d.username+'\0'+d.password),b=await hash(username+'\0'+password);let difference=0;for(let i=0;i<a.length;i++)difference|=a.charCodeAt(i)^b.charCodeAt(i);
  if(difference)return json({error:'Incorrect username or password.'},401);
  const keyHash=await hash(key);
- await db.prepare('INSERT INTO events(id,owner,name,tables,key_hash,open,created) VALUES(?,?,?,?,?,1,?) ON CONFLICT(id) DO UPDATE SET key_hash=excluded.key_hash').bind(eventId,'test-practice-only','Practice Event — TestAdmin',50,keyHash,now).run();
+ await db.prepare('INSERT INTO events(id,owner,name,tables,key_hash,open,created) VALUES(?,?,?,?,?,1,?) ON CONFLICT(id) DO UPDATE SET key_hash=excluded.key_hash,tables=excluded.tables').bind(eventId,'test-practice-only','Practice Event — TestAdmin',150,keyHash,now).run();
  return json({id:eventId,key});
  }catch{return json({error:'Could not sign in. Please retry.'},500)}}
